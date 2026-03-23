@@ -1,5 +1,6 @@
 package database;
 
+import javax.persistence.Column;
 import javax.persistence.Convert;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -14,6 +15,10 @@ public class DBPayment {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long Id;
+
+	@Column(name = "idempotency_key", unique = true, length = 64)
+	private String idempotencyKey;
+
 	private String name;
 
 	// credit card
@@ -29,6 +34,14 @@ public class DBPayment {
 
 	public void setId(Long id) {
 		Id = id;
+	}
+
+	public String getIdempotencyKey() {
+		return idempotencyKey;
+	}
+
+	public void setIdempotencyKey(String idempotencyKey) {
+		this.idempotencyKey = idempotencyKey;
 	}
 
 	public String getName() {

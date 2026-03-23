@@ -3,6 +3,7 @@ apply plugin: 'eclipse'
 apply plugin: 'idea'
 apply plugin: 'org.springframework.boot'
 apply plugin: 'io.spring.dependency-management'
+apply plugin: 'jacoco'
 
 repositories {
     mavenCentral()
@@ -48,7 +49,10 @@ dependencies {
             replacedBy('org.springframework.boot:spring-boot-starter-log4j2', 'Use Log4j2 instead of Logback')
         }
     }
+    implementation('org.springframework.boot:spring-boot-starter-validation')
     testImplementation('junit:junit')
+    testImplementation('org.springframework.boot:spring-boot-starter-test')
+    testImplementation('org.mockito:mockito-core:3.6.28')
 }
 
 dependencyManagement {
