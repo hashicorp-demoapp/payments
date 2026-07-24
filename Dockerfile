@@ -1,4 +1,4 @@
-FROM openjdk:12-alpine
+FROM amazoncorretto:17-alpine
 
 RUN apk add curl
 
